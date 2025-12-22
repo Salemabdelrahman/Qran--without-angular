@@ -29,12 +29,6 @@ function renderSurahs(filterText = '') {
            const btn = document.createElement('button');
            // Check if it is Al-Baqarah (Index 1 in 0-indexed array if we follow standard order)
            // But in the array 'البقرة' is index 1.
-           const isActive = name === 'البقرة';
-           
-           const activeClasses = isActive 
-                ? 'border-orange-400 text-orange-600 bg-orange-50 shadow-md ring-1 ring-orange-200' 
-                : 'bg-white border-gray-200 text-gray-700 hover:border-brand-gold hover:text-brand-DEFAULT hover:shadow-md';
-
            btn.className = `
                 surah-card 
                 group
@@ -44,7 +38,7 @@ function renderSurahs(filterText = '') {
                 transition-all duration-300
                 flex items-center justify-center
                 relative overflow-hidden
-                ${activeClasses}
+                bg-white border-gray-200 text-gray-700 hover:border-brand-gold hover:text-brand-DEFAULT hover:shadow-md
            `;
            
            btn.innerHTML = `
