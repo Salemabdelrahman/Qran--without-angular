@@ -17,34 +17,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class', // Enable class-based dark mode
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            light: '#FFFBEB', // Cream background
-                            DEFAULT: '#1B4332', // Deep Green
+                            light: '#FFFBEB',
+                            DEFAULT: '#1B4332',
                             dark: '#0f291e',
-                            gold: '#D4AF37', // Gold accent
-                            goldLight: '#F3E5AB',
-                            orange: '#F59E0B' // For active state
-                        }
-                    },
-                    container: {
-                        center: true,
-                        padding: {
-                            DEFAULT: '1rem',
-                            sm: '3rem',
-                            md: '6rem',
-                            lg: '20rem',    // Major increase
-                            xl: '30rem',    // Very wide margins
-                            '2xl': '35rem',
-                        },
-                        screens: {
-                            sm: '640px',
-                            md: '768px',
-                            lg: '1024px',
-                            xl: '1280px',
-                            '2xl': '1440px',
+                            gold: '#D4AF37',
                         }
                     },
                     fontFamily: {
@@ -56,113 +37,59 @@
         }
     </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --background: 42 35% 96%;
-            --foreground: 28 30% 12%;
-        }
-
-        html,
         body {
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-
-        html {
-            height: 100%;
-        }
-
-        body {
-            background-color: hsl(var(--background));
-            color: hsl(var(--foreground));
-            font-family: "Noto Naskh Arabic", "Amiri", serif;
-            min-height: 100vh;
-        }
-
-
-        /* Hide scrollbar for Chrome, Safari and Opera */
-        body::-webkit-scrollbar {
-            display: none;
-        }
-
-
-
-        .surah-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            font-family: "Noto Naskh Arabic", sans-serif;
         }
     </style>
 </head>
 
-<body class="text-brand-DEFAULT dir-rtl">
+<body class="bg-[#FDFBF7] text-[#1B4332] flex flex-col min-h-screen">
 
     <!-- Header -->
     <header class="bg-[#1B4332] text-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center dir-rtl">
-
-            <!-- Right: Logo Section -->
+            <!-- Logo -->
             <div class="flex items-center gap-3">
-                <div class="bg-[#2D5A46] p-2 rounded-xl flex items-center justify-center border border-[#4A7C66]">
+                <div class="bg-[#2D5A46] p-2 rounded-xl border border-[#4A7C66]">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <div class="flex flex-col">
-                    <h1 class="text-lg font-bold font-serif leading-none whitespace-nowrap">القرآن الكريم</h1>
-                    <span class="text-[10px] text-gray-300 opacity-80 mt-1 whitespace-nowrap">القراءة والتدبر
-                        والتفسير</span>
+                <div>
+                    <h1 class="text-lg font-bold font-serif leading-none">القرآن الكريم</h1>
+                    <span class="text-[10px] text-gray-300 opacity-80">القراءة والتدبر</span>
                 </div>
             </div>
 
-            <!-- Left: Navigation & Actions -->
+            <!-- Nav -->
             <div class="flex items-center gap-6 text-sm">
+                <a href="#"
+                    class="bg-[#3A6B56] text-white px-4 py-1.5 rounded-full font-medium hidden md:block">الرئيسية</a>
+                <a href="search.html" class="flex items-center gap-2 text-gray-300 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <span class="hidden md:inline">البحث</span>
+                </a>
+                <a href="favorites.html" class="flex items-center gap-2 text-gray-300 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span class="hidden md:inline">المفضلة</span>
+                </a>
 
-                <!-- Navigation Items (Hidden on Mobile) -->
-                <div class="hidden md:flex items-center gap-6">
-                    <!-- Home (Active) -->
-                    <a href="#"
-                        class="bg-[#3A6B56] hover:bg-[#4A7C66] text-white px-4 py-1.5 rounded-full transition-colors font-medium">
-                        الرئيسية
-                    </a>
-
-                    <!-- Search -->
-                    <a href="search.html"
-                        class="flex items-center gap-2 text-gray-300 hover:text-white transition-colors group">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5 group-hover:text-brand-gold transition-colors" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <span>البحث</span>
-                    </a>
-
-                    <!-- Favorites -->
-                    <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-white transition-colors group">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5 group-hover:text-red-500 transition-colors" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                        <span>المفضلة</span>
-                    </a>
-                </div>
-
-                <!-- Divider -->
                 <div class="h-5 w-px bg-white/20 mx-1"></div>
 
-                <!-- Settings Icon -->
-                <button class="text-gray-300 hover:text-white hover:rotate-90 transition-all duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                <!-- Settings Button -->
+                <button onclick="toggleSettings()"
+                    class="text-gray-300 hover:text-white hover:rotate-90 transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -174,18 +101,15 @@
         </div>
     </header>
 
-    <!-- Wrapper for Cream Background Content -->
-    <div class="bg-[#FDFBF7] flex-grow flex flex-col w-full pb-8">
-
-        <!-- Hero Section -->
+    <!-- Main Content -->
+    <div class="flex-grow flex flex-col w-full">
+        <!-- Hero -->
         <section class="py-8 text-center mt-4">
             <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold mb-2 font-serif text-brand-dark">فهرس سور القرآن الكريم</h2>
-                <p class="text-base text-gray-500 mb-6">تخير سورة لقراءة والتدبر مع التفسير</p>
-
-                <div class="relative max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-2 font-serif">فهرس سور القرآن الكريم</h2>
+                <div class="relative max-w-2xl mx-auto mt-6">
                     <input type="text" id="searchInput" placeholder="ابحث عن سورة..."
-                        class="w-full py-3 pr-12 pl-4 rounded-xl border border-gray-200 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold focus:outline-none shadow-sm bg-white transition-all text-base">
+                        class="w-full py-3 pr-12 pl-4 rounded-xl border border-gray-200 focus:border-brand-gold focus:outline-none shadow-sm bg-white">
                     <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
@@ -197,14 +121,10 @@
             </div>
         </section>
 
-        <!-- Surah Grid Section -->
-        <main class="flex-grow container mx-auto px-4 pb-12">
-            <div id="surahGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                <!-- Surah items will be injected here by JS -->
-            </div>
-            <div id="noResults" class="hidden text-center py-10 text-xl text-brand-DEFAULT/60">
-                لا توجد سورة بهذا الاسم
-            </div>
+        <!-- Grid -->
+        <main class="container mx-auto px-4 pb-12">
+            <div id="surahGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"></div>
+            <div id="noResults" class="hidden text-center py-10 text-xl text-gray-500">لا توجد سورة بهذا الاسم</div>
         </main>
     </div>
 
@@ -339,6 +259,7 @@
     </footer>
 
     <script src="main.js"></script>
+    <script src="settings.js"></script>
 </body>
 
 </html>
