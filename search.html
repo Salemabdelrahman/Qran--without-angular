@@ -96,12 +96,38 @@
         </div>
 
         <div class="grid gap-3  items-center mb-4">
-          <select id="surahSelect" class="h-12 rounded-xl border border-gray-200 bg-white px-3 focus:outline-none focus:ring-1 focus:ring-brand-gold
-          
-          flex items-center justify-between rounded-md border px-3 py-2 ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-full h-11 md:h-12 font-arabic text-sm md:text-base bg-card border-border
-          ">
-            <option value="all">البحث في جميع السور (١١٤ سورة)</option>
-          </select>
+          <div class="relative w-full z-30" id="customSurahSelectWrapper">
+            <button id="surahSelectBtn"
+              class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 flex items-center justify-between hover:border-[#D4AF37] hover:shadow-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37] transition-all duration-300 group">
+              <span id="selectedSurahText"
+                class="font-arabic text-sm md:text-base text-gray-700 group-hover:text-[#1B4332] truncate">البحث في جميع
+                السور (١١٤ سورة)</span>
+              <svg id="dropdownArrow" xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-400 group-hover:text-[#D4AF37] transition-all duration-300" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="surahOptionsList"
+              class="hidden absolute top-full right-0 w-full mt-2 max-h-[300px] overflow-y-auto bg-white border border-gray-100 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] z-50 custom-scrollbar">
+              <!-- Options will be injected by JS -->
+            </div>
+            <style>
+              .custom-scrollbar::-webkit-scrollbar {
+                width: 6px;
+              }
+
+              .custom-scrollbar::-webkit-scrollbar-track {
+                background: transparent;
+              }
+
+              .custom-scrollbar::-webkit-scrollbar-thumb {
+                background-color: #D4AF37;
+                border-radius: 20px;
+              }
+            </style>
+          </div>
 
           <div class="relative">
             <input id="searchBox" type="text" dir="rtl" placeholder="اكتب كلمة أو جزء آية..."
